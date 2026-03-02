@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Quantum Cosmos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="cosmosCanvas"></canvas>
+
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">Quantum Cosmos</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="iarps.html">IARPS</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        
+        <section class="team-section">
+            <h2>Mission Command</h2>
+            
+            <div class="leader-row">
+                <div class="team-card leader-card">
+                    <h4 class="card-label">Team Leader</h4>
+                    <div class="profile-img">
+                        <img src="https://placehold.co/150x150/1a1a1a/00d2ff?text=Leader" alt="Abhishek Kumar">
+                    </div>
+                    <h3>Abhishek Kumar</h3>
+                    <p class="role">Project Lead</p>
+                    <p class="Contact No.">8797267780</p>
+                </div>
+            </div>
+
+            <div class="members-row">
+                
+                <div class="team-card">
+                    <h4 class="card-label">Team Member</h4>
+                    <div class="profile-img">
+                        <img src="https://placehold.co/150x150/1a1a1a/9d00ff?text=Member+1" alt="Teammate 1">
+                    </div>
+                    <h3>Priyanshu Raj</h3>
+                    <p class="role">Member 1</p>
+                    <p class="Contact No.">7398976484</p>
+                </div>
+
+                <div class="team-card">
+                    <h4 class="card-label">Team Member</h4>
+                    <div class="profile-img">
+                        <img src="https://placehold.co/150x150/1a1a1a/00d2ff?text=Member+2" alt="Teammate 2">
+                    </div>
+                    <h3>Sandeep Kumar</h3>
+                    <p class="role">Member 2</p>
+                    <p class="Contact No.">8810666879</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section form-section">
+            <h2>Establish Connection</h2>
+            <p style="text-align: center; color: #ccc; margin-bottom: 30px;">Send a transmission to the team.</p>
+
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Identifier (Name)</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Signal Frequency (Email)</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Transmission Data (Message)</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-button submit-btn">Transmit Signal</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Quantum Cosmos. Connection Established.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple script to handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Transmission Received. We will respond shortly.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

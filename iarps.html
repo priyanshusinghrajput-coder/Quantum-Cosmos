@@ -1,0 +1,134 @@
+            
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IARPS | Quantum Cosmos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="cosmosCanvas"></canvas>
+
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">Quantum Cosmos</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="iarps.html" class="active">IARPS</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="gallery-page">
+        <section class="content-section">
+            <h2>IARPS Gallery</h2>
+            <p style="text-align: center; color: #ccc; margin-bottom: 40px;">
+                Project Visualization: AI & Nuclear Propulsion
+            </p>
+            
+            <div class="gallery-grid">
+                
+                <div class="gallery-item"><img src="images/image 1.jpg" alt="IARPS Concept 1"></div>
+                <div class="gallery-item"><img src="images/image 2.jpg" alt="IARPS Concept 2"></div>
+                <div class="gallery-item"><img src="images/image 3.jpg" alt="IARPS Concept 3"></div>
+                <div class="gallery-item"><img src="images/image 4.jpg" alt="IARPS Concept 4"></div>
+                <div class="gallery-item"><img src="images/image 5.jpg" alt="IARPS Concept 5"></div>
+                <div class="gallery-item"><img src="images/image 6.jpg" alt="IARPS Concept 6"></div>
+                <div class="gallery-item"><img src="images/image 7.jpg" alt="IARPS Concept 7"></div>
+                <div class="gallery-item"><img src="images/image 8.jpg" alt="IARPS Concept 8"></div>
+                <div class="gallery-item"><img src="images/image 9.jpg" alt="IARPS Concept 9"></div>
+                <div class="gallery-item"><img src="images/image 10.jpg" alt="IARPS Concept 10"></div>
+                <div class="gallery-item"><img src="images/image 11.jpg" alt="IARPS Concept 11"></div>
+                <div class="gallery-item"><img src="images/image 12.jpg" alt="IARPS Concept 12"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="index.html" class="cta-button">Return to Base</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Quantum Cosmos. IARPS Project.</p>
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        
+        <a class="prev" onclick="changeSlide(-1)">&#10094;</a> 
+        <a class="next" onclick="changeSlide(1)">&#10095;</a>
+        
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Get the modal elements
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("fullImage");
+        const galleryImages = document.querySelectorAll('.gallery-item img'); // Selects all images inside gallery-item
+        const closeBtn = document.getElementsByClassName("close")[0];
+
+        let currentIndex = 0; 
+
+        // 1. ADD CLICK EVENT TO ALL IMAGES
+        if(galleryImages.length > 0) {
+            galleryImages.forEach((img, index) => {
+                img.addEventListener('click', function() {
+                    modal.style.display = "flex"; // Shows the modal
+                    modal.style.justifyContent = "center";
+                    modal.style.alignItems = "center";
+                    
+                    modalImg.src = this.src; // Sets the big image to the clicked image
+                    currentIndex = index;    // Remembers which one you clicked
+                });
+            });
+        } else {
+            console.error("No images found! Check your HTML class names.");
+        }
+
+        // 2. CHANGE SLIDE FUNCTION
+        window.changeSlide = function(direction) {
+            currentIndex += direction;
+
+            // Loop logic
+            if (currentIndex >= galleryImages.length) {
+                currentIndex = 0;
+            }
+            if (currentIndex < 0) {
+                currentIndex = galleryImages.length - 1;
+            }
+
+            modalImg.src = galleryImages[currentIndex].src;
+        }
+
+        // 3. CLOSE BUTTON LOGIC
+        if(closeBtn) {
+            closeBtn.onclick = function() { 
+                modal.style.display = "none";
+            }
+        }
+
+        // 4. CLICK OUTSIDE TO CLOSE
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // 5. KEYBOARD SUPPORT
+        document.addEventListener('keydown', function(event) {
+            if (modal.style.display === "flex") {
+                if (event.key === "ArrowLeft") changeSlide(-1);
+                if (event.key === "ArrowRight") changeSlide(1);
+                if (event.key === "Escape") modal.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
